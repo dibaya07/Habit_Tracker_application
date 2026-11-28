@@ -147,13 +147,13 @@ export default function HabitProgressGraph({
 
   return (
     <ProgressLineGraph
-      title="Progress Graph"
-      subtitle={`Left numbers show total habits completed per day (0 to ${Math.max(1, habits.length)})`}
-      interactiveHint={
-        hideHint
-          ? undefined
-          : "Click any grid point or check habits above to auto-connect"
-      }
+      // title="Progress Graph"
+      // subtitle={`Left numbers show total habits completed per day (0 to ${Math.max(1, habits.length)})`}
+      // interactiveHint={
+      //   hideHint
+      //     ? undefined
+      //     : "Click any grid point or check habits above to auto-connect"
+      // }
       maxHabits={Math.max(1, habits.length)}
       days={days}
       extraDaysCount={extraDaysCount}

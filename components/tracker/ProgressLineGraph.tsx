@@ -12,8 +12,8 @@ export interface GraphDayPoint {
 }
 
 interface ProgressLineGraphProps {
-  title?: string;
-  subtitle?: string;
+  // title?: string;
+  // subtitle?: string;
   maxHabits: number;
   days: GraphDayPoint[];
   extraDaysCount?: number;
@@ -26,13 +26,13 @@ interface ProgressLineGraphProps {
   onPointClick?: (dayNum: number, value: number) => void;
   onClearPoints?: () => void;
   onRemoveGraph?: () => void;
-  interactiveHint?: string;
+  // interactiveHint?: string;
   forceLight?: boolean;
 }
 
 export default function ProgressLineGraph({
-  title = 'Progress Graph',
-  subtitle,
+  // title = 'Progress Graph',
+  // subtitle,
   maxHabits,
   days,
   extraDaysCount = 0,
@@ -44,7 +44,7 @@ export default function ProgressLineGraph({
   onPointClick,
   onClearPoints,
   onRemoveGraph,
-  interactiveHint,
+  // interactiveHint,
   forceLight = false,
 }: ProgressLineGraphProps) {
   const gradId = React.useId();
@@ -118,16 +118,16 @@ export default function ProgressLineGraph({
               forceLight ? '' : 'dark:text-white'
             }`}
           >
-            {title}
+            Progress Graph
           </h3>
           <span
             className={`text-[11px] text-slate-500 ${
               forceLight ? '' : 'dark:text-emerald-300/75'
             }`}
           >
-            {subtitle || `Left axis shows number of habits completed each day (0 to ${maxY})`}
+            {`Left number shows number of habits completed each day (0 to ${maxY})`}
           </span>
-          {interactiveHint && (
+          {/* {interactiveHint && (
             <span
               className={`no-print text-[11px] text-slate-400 hidden md:inline ${
                 forceLight ? '' : 'dark:text-emerald-400/60'
@@ -135,7 +135,7 @@ export default function ProgressLineGraph({
             >
               · {interactiveHint}
             </span>
-          )}
+          )} */}
         </div>
 
         <div className="no-print flex items-center gap-2">

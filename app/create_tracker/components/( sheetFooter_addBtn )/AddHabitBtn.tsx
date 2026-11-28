@@ -6,29 +6,20 @@ import { Habit, HabitCategory } from "@/lib/types/tracker";
 import { Plus, TrendingUp } from "lucide-react";
 import { SheetContext, useSheetContext } from "../../context/context";
 
-interface AddHabitBtnProps {
-  // newHabitName: string;
-  // setNewHabitName: (value: string) => void;
-  // handleAddCustomHabit: (value: React.FormEvent) => void;
-  selectedHabits: Habit[];
-  setSelectedHabits:React.Dispatch<React.SetStateAction<Habit[]>>;
-  // handleSelectSuggestedHabit: (name: string, category: HabitCategory) => void;
-  // includeGraph: boolean;
-  // setIncludeGraph: (value: boolean) => void;
-}
+// interface AddHabitBtnProps {
+//   // newHabitName: string;
+//   // setNewHabitName: (value: string) => void;
+//   // handleAddCustomHabit: (value: React.FormEvent) => void;
+//   // selectedHabits: Habit[];
+//   // setSelectedHabits:React.Dispatch<React.SetStateAction<Habit[]>>;
+//   // handleSelectSuggestedHabit: (name: string, category: HabitCategory) => void;
+//   // includeGraph: boolean;
+//   // setIncludeGraph: (value: boolean) => void;
+// }
 
-export default function AddHabitBtn({
-  // newHabitName,
-  // setNewHabitName,
-  // handleAddCustomHabit,
-  selectedHabits,
-  setSelectedHabits,
-  // handleSelectSuggestedHabit,
-  // includeGraph,
-  // setIncludeGraph,
-}: AddHabitBtnProps) {
+export default function AddHabitBtn() {
   // const sheetContext = useContext(SheetContext);
-  const {newHabitName, setNewHabitName,includeGraph, setIncludeGraph} = useSheetContext()
+  const {newHabitName,setSelectedHabits, setNewHabitName,includeGraph, setIncludeGraph} = useSheetContext()
   const [isAddingHabit, setIsAddingHabit] = useState(false);
 
    const handleAddCustomHabit = (e: React.FormEvent) => {
@@ -91,10 +82,10 @@ export default function AddHabitBtn({
             )}
           </div>
 
-          <span className="hidden md:inline text-xs text-slate-500 dark:text-emerald-300/70">
+          {/* <span className="hidden md:inline text-xs text-slate-500 dark:text-emerald-300/70">
             Tip: Toggle cells to preview checkmarks and graph line, or leave
             blank before downloading.
-          </span>
+          </span> */}
         </div>
       )}
     </div>

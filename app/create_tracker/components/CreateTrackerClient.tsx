@@ -161,8 +161,8 @@ export default function CreateTrackerClient() {
                     // newHabitName={newHabitName}
                     // setNewHabitName={setNewHabitName}
                     // handleAddCustomHabit={handleAddCustomHabit}
-                    selectedHabits={selectedHabits}
-                    setSelectedHabits={setSelectedHabits}
+                    // selectedHabits={selectedHabits}
+                    // setSelectedHabits={setSelectedHabits}
                     // handleSelectSuggestedHabit={handleSelectSuggestedHabit}
                   />
                   <GraphMobileView
