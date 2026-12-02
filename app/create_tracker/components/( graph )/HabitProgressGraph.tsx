@@ -75,12 +75,12 @@ export default function HabitProgressGraph({
   const baseDate = parseUtcDate(startDate);
 
   const days: GraphDayPoint[] = daysArray.map((dayNum) => {
-    let topLabel = "";
+    // let topLabel = "";
     let bottomLabel = String(dayNum);
 
     if (dayLabelMode === "dates") {
       const d = addUtcDays(baseDate, dayNum - 1);
-      topLabel = getUtcWeekdayNarrow(d);
+      // topLabel = getUtcWeekdayNarrow(d);
       bottomLabel = String(getUtcDayNumber(d));
     }
 
@@ -100,7 +100,7 @@ export default function HabitProgressGraph({
 
     return {
       dayNum,
-      topLabel,
+      // topLabel,
       bottomLabel,
       completedCount,
     };
@@ -155,7 +155,7 @@ export default function HabitProgressGraph({
       //     : "Click any grid point or check habits above to auto-connect"
       // }
       maxHabits={Math.max(1, habits.length)}
-      days={days}
+      // days={days}
       extraDaysCount={extraDaysCount}
       rightLabel={rightLabel}
       leftColClassName={leftColClassName}
@@ -164,7 +164,7 @@ export default function HabitProgressGraph({
       onPointClick={onPlotPointClick}
       onClearPoints={onClearPoints}
       onRemoveGraph={onRemoveGraph}
-      forceLight={forceLight}
+      // forceLight={forceLight}
     />
   );
 }
