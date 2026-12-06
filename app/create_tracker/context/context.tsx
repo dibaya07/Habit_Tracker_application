@@ -37,6 +37,9 @@ export const SheetContextProvider = ({
   const visibleDayCount = Math.min(10, Math.max(1, effectiveDays));
   const extraDaysCount = Math.max(0, effectiveDays - visibleDayCount);
 
+  const [selectedDaysInArray, setSelectedDaysInArray] = useState(Array.from({ length: visibleDayCount }, (_, i) => i + 1))
+  
+
   const [selectedHabits, setSelectedHabits] = useState<Habit[]>(defaultHabits);
   const [newHabitName, setNewHabitName] = useState("");
 
@@ -73,7 +76,7 @@ export const SheetContextProvider = ({
         isSubmitting,
         setIsSubmitting,
         confirmDeleteHabitId,
-        setConfirmDeleteHabitId,selectedHabits, setSelectedHabits, checkedCells, setCheckedCells, newHabitName, setNewHabitName
+        setConfirmDeleteHabitId,selectedHabits, setSelectedHabits, checkedCells, setCheckedCells, newHabitName, setNewHabitName, selectedDaysInArray, setSelectedDaysInArray
       }}
     >
       {children}

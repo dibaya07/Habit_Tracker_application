@@ -48,7 +48,7 @@ export default function ProgressLineGraph({
   // interactiveHint,
   forceLight = false,
 }: ProgressLineGraphProps) {
-  const {setIncludeGraph, setCustomDaysInput, customDaysInput, selectedDuration,isCustomDuration,visibleDayCount,extraDaysCount} = useSheetContext()
+  const {setIncludeGraph, setCustomDaysInput, customDaysInput, selectedDuration,isCustomDuration,visibleDayCount,extraDaysCount, selectedDaysInArray} = useSheetContext()
 
   const days = Array.from({ length: visibleDayCount }, (_, i) => i + 1);
   const gradId = React.useId();
@@ -205,7 +205,7 @@ export default function ProgressLineGraph({
             </div>
 
             <div className="flex-1 flex">
-              {days.map((d,idx) => (
+              {selectedDaysInArray.map((d,idx) => (
                 <div
                   key={idx}
                   style={{ minWidth: `${dayColMinWidthPx}px` }}

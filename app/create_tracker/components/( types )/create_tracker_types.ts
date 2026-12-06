@@ -28,4 +28,6 @@ export interface contextType {
   setCheckedCells : React.Dispatch<React.SetStateAction<Record<string, boolean>>>
   newHabitName : string
   setNewHabitName : React.Dispatch<React.SetStateAction<string>>
+  selectedDaysInArray : number[]
+  setSelectedDaysInArray : React.Dispatch<React.SetStateAction<number[]>>
 }
