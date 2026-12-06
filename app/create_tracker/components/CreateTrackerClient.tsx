@@ -19,6 +19,7 @@ import AddHabitBtn from "./( sheetFooter_addBtn )/AddHabitBtn";
 import GraphMobileView from "./( graph )/GraphMobileView";
 import HabitProgressGraph from "./( graph )/HabitProgressGraph";
 import { useSheetContext } from "../context/context";
+import HabitTrackerGraph from "@/components/( tracker )/HabitTrackerGraph";
 
 const SheetPreviewModal = dynamic(
   () => import("./( preview )/SheetPreviewModal"),
@@ -100,8 +101,8 @@ export default function CreateTrackerClient() {
       effectiveDays,
       startDate,
       selectedHabits,
-      dayLabelMode,
-      includeGraph,
+      // dayLabelMode,
+      // includeGraph,
     );
     setIsSubmitting(false);
     router.push("/dashboard");
@@ -252,6 +253,8 @@ export default function CreateTrackerClient() {
           plottedZeroDays={plottedZeroDays}
         />
       ) : null}
+
+      <HabitTrackerGraph/>
     </>
   );
 }
