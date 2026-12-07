@@ -180,6 +180,8 @@ export default function CreateTrackerClient() {
                         setCheckedCells={setCheckedCells}
                         setPlottedZeroDays={setPlottedZeroDays}
                       />
+                      <HabitTrackerGraph/>
+                      
                     </div>
                   )}
                   <HabitList
@@ -254,7 +256,7 @@ export default function CreateTrackerClient() {
         />
       ) : null}
 
-      <HabitTrackerGraph/>
+      {/* <HabitTrackerGraph/> */}
     </>
   );
 }
