@@ -19,7 +19,7 @@ import AddHabitBtn from "./( sheetFooter_addBtn )/AddHabitBtn";
 import GraphMobileView from "./( graph )/GraphMobileView";
 import HabitProgressGraph from "./( graph )/HabitProgressGraph";
 import { useSheetContext } from "../context/context";
-import HabitTrackerGraph from "@/components/( tracker )/HabitTrackerGraph";
+// import HabitTrackerGraph from "@/components/( tracker )/HabitTrackerGraph";
 
 const SheetPreviewModal = dynamic(
   () => import("./( preview )/SheetPreviewModal"),
@@ -180,7 +180,7 @@ export default function CreateTrackerClient() {
                         setCheckedCells={setCheckedCells}
                         setPlottedZeroDays={setPlottedZeroDays}
                       />
-                      <HabitTrackerGraph/>
+                      {/* <HabitTrackerGraph/> */}
                       
                     </div>
                   )}

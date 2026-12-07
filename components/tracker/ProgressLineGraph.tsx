@@ -246,7 +246,7 @@ export default function ProgressLineGraph({
 
           {/* XY Coordinate Canvas Row */}
           <div className="flex">
-            {/* Y-Axis Scale Numbers aligned directly on Horizontal Gridlines */}
+            {/* No of habits on Y axis */}
             <div
               className={`${leftColClassName} shrink-0 border-r-2 border-slate-300 left-0 z-10 bg-white relative select-none ${
                 forceLight ? '' : 'dark:border-emerald-800/80 dark:bg-[#081d15]'
@@ -290,8 +290,8 @@ export default function ProgressLineGraph({
               }`}
               style={{ height: `${totalHeight}px` }}
             >
-              {/* Horizontal Graph Gridlines (from maxY down to 0 baseline) */}
-              {yTicks.map((val) => {
+              {/* Horizontal grid lines ( x- axis )  */}
+              {/* {yTicks.map((val) => {
                 const topPx = getYPx(val);
                 const isBaseline = val === 0;
                 return (
@@ -305,10 +305,10 @@ export default function ProgressLineGraph({
                     }`}
                   />
                 );
-              })}
+              })} */}
 
-              {/* Vertical Day Axis Gridlines centered under each Day label */}
-              {days.map((d, idx) => {
+              {/* Vertical grid lines (y axis ) */}
+              {/* {days.map((d, idx) => {
                 const leftPct = ((idx + 0.5) / visibleDayCount) * 100;
                 return (
                   <div
@@ -319,10 +319,10 @@ export default function ProgressLineGraph({
                     }`}
                   />
                 );
-              })}
+              })} */}
 
-              {/* Coordinate Intersection Guides (great for paper pen-plotting & interactive point clicks) */}
-              {days.map((d, idx) => {
+              {/* Dots on grid lines */}
+              {/* {days.map((d, idx) => {
                 const leftPct = ((idx + 0.5) / visibleDayCount) * 100;
                 return yTicks.map((val) => {
                   const topPx = getYPx(val);
@@ -355,7 +355,7 @@ export default function ProgressLineGraph({
                     />
                   );
                 });
-              })}
+              })} */}
 
               {/* SVG Area Fill + Connected Line */}
               {/* {plottedPoints.length >= 2 && (
