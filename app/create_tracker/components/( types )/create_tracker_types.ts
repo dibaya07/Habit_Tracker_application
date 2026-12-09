@@ -30,4 +30,6 @@ export interface contextType {
   setNewHabitName : React.Dispatch<React.SetStateAction<string>>
   selectedDaysInArray : number[]
   setSelectedDaysInArray : React.Dispatch<React.SetStateAction<number[]>>
+  selectedHabitsInArray : number[], 
+  setSelectedHabitsInArray : React.Dispatch<React.SetStateAction<number[]>>
 }

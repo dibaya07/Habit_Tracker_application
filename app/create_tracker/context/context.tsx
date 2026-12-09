@@ -41,6 +41,7 @@ export const SheetContextProvider = ({
   
 
   const [selectedHabits, setSelectedHabits] = useState<Habit[]>(defaultHabits);
+  const [selectedHabitsInArray, setSelectedHabitsInArray] = useState(Array.from({ length: selectedHabits.length + 1 }, (_, i) => selectedHabits.length - i))
   const [newHabitName, setNewHabitName] = useState("");
 
   const [includeGraph, setIncludeGraph] = useState(true);
@@ -76,7 +77,7 @@ export const SheetContextProvider = ({
         isSubmitting,
         setIsSubmitting,
         confirmDeleteHabitId,
-        setConfirmDeleteHabitId,selectedHabits, setSelectedHabits, checkedCells, setCheckedCells, newHabitName, setNewHabitName, selectedDaysInArray, setSelectedDaysInArray
+        setConfirmDeleteHabitId,selectedHabits, setSelectedHabits, checkedCells, setCheckedCells, newHabitName, setNewHabitName, selectedDaysInArray, setSelectedDaysInArray,selectedHabitsInArray, setSelectedHabitsInArray
       }}
     >
       {children}

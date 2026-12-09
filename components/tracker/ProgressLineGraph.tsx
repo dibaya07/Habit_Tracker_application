@@ -48,7 +48,7 @@ export default function ProgressLineGraph({
   // interactiveHint,
   forceLight = false,
 }: ProgressLineGraphProps) {
-  const {setIncludeGraph, setCustomDaysInput, customDaysInput, selectedDuration,isCustomDuration,visibleDayCount,extraDaysCount, selectedDaysInArray} = useSheetContext()
+  const {setIncludeGraph, setCustomDaysInput, customDaysInput, selectedDuration,isCustomDuration,visibleDayCount,extraDaysCount, selectedDaysInArray,selectedHabitsInArray, setSelectedHabitsInArray} = useSheetContext()
 
   const days = Array.from({ length: visibleDayCount }, (_, i) => i + 1);
   const gradId = React.useId();
@@ -253,7 +253,13 @@ export default function ProgressLineGraph({
               }`}
               style={{ height: `${totalHeight}px` }}
             >
-              {yTicks.map((val) => {
+              {/* hello */}
+              {
+                selectedHabitsInArray.map((val)=>(
+                  <p key={val}>{val}</p>
+                ))
+              }
+              {/* {yTicks.map((val) => {
                 const topPx = getYPx(val);
                 return (
                   <div
@@ -270,7 +276,7 @@ export default function ProgressLineGraph({
                     >
                       {val}
                     </span>
-                    {/* Axis Tick Mark */}
+                   
                     <span
                       className={`ml-2 w-2 h-px bg-slate-400 ${
                         forceLight ? '' : 'dark:bg-emerald-600'
@@ -278,7 +284,7 @@ export default function ProgressLineGraph({
                     />
                   </div>
                 );
-              })}
+              })} */}
             </div>
 
             {/* Graph Plotting Area */}
