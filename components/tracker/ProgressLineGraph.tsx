@@ -251,7 +251,7 @@ export default function ProgressLineGraph({
               className={`${leftColClassName} shrink-0 border-r-2 border-slate-300 left-0 z-10 bg-white relative select-none ${
                 forceLight ? '' : 'dark:border-emerald-800/80 dark:bg-[#081d15]'
               }`}
-              style={{ height: `${totalHeight}px` }}
+              // style={{ height: `${totalHeight}px` }}
             >
               {/* hello */}
               {
