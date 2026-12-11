@@ -1,9 +1,9 @@
-'use client';
+"use client";
 
-import React, { useEffect } from 'react';
-import { Eraser, X } from 'lucide-react';
-import { DayLabelMode } from '@/lib/types/tracker';
-import { useSheetContext } from '@/app/create_tracker/context/context';
+import React, { useEffect } from "react";
+import { Eraser, X } from "lucide-react";
+import { DayLabelMode } from "@/lib/types/tracker";
+import { useSheetContext } from "@/app/create_tracker/context/context";
 
 export interface GraphDayPoint {
   dayNum: number;
@@ -38,8 +38,8 @@ export default function ProgressLineGraph({
   // days,
   // extraDaysCount = 0,
   rightLabel,
-  leftColClassName = 'w-[250px] sm:w-[300px] lg:w-[340px]',
-  rightSpacerClassName = 'w-[84px]',
+  leftColClassName = "w-[250px] sm:w-[300px] lg:w-[340px]",
+  rightSpacerClassName = "w-[84px]",
   dayColMinWidthPx = 36,
   minTableWidth,
   onPointClick,
@@ -48,7 +48,18 @@ export default function ProgressLineGraph({
   // interactiveHint,
   forceLight = false,
 }: ProgressLineGraphProps) {
-  const {setIncludeGraph, setCustomDaysInput, customDaysInput, selectedDuration,isCustomDuration,visibleDayCount,extraDaysCount, selectedDaysInArray,selectedHabitsInArray, setSelectedHabitsInArray} = useSheetContext()
+  const {
+    setIncludeGraph,
+    setCustomDaysInput,
+    customDaysInput,
+    selectedDuration,
+    isCustomDuration,
+    visibleDayCount,
+    extraDaysCount,
+    selectedDaysInArray,
+    selectedHabitsInArray,
+    setSelectedHabitsInArray,
+  } = useSheetContext();
 
   const days = Array.from({ length: visibleDayCount }, (_, i) => i + 1);
   const gradId = React.useId();
@@ -97,51 +108,52 @@ export default function ProgressLineGraph({
     rightLabel !== undefined
       ? rightLabel
       : extraDaysCount > 0
-      ? `+${extraDaysCount} more`
-      : undefined;
+        ? `+${extraDaysCount} more`
+        : undefined;
 
   const hasRightCol = effectiveRightLabel !== undefined;
   const computedMinWidth =
-    minTableWidth ?? 250 + visibleDayCount * dayColMinWidthPx + (hasRightCol ? 84 : 0);
+    minTableWidth ??
+    250 + visibleDayCount * dayColMinWidthPx + (hasRightCol ? 84 : 0);
 
-    // useEffect(() => {
-    //   console.log(" customdays input",customDaysInput)
-    //   console.log(" is customdays ",isCustomDuration)
-     
-    //   console.log(" customdays duration",selectedDuration)
-    //   console.log(" visibleDayscount",visibleDayCount)
-    //   console.log(" extradays",extraDaysCount)
-    // }, [isCustomDuration,customDaysInput,selectedDuration])
-    
+  // useEffect(() => {
+  //   console.log(" customdays input",customDaysInput)
+  //   console.log(" is customdays ",isCustomDuration)
+
+  //   console.log(" customdays duration",selectedDuration)
+  //   console.log(" visibleDayscount",visibleDayCount)
+  //   console.log(" extradays",extraDaysCount)
+  // }, [isCustomDuration,customDaysInput,selectedDuration])
 
   return (
-    <div
-      className={`border-t-2 border-slate-200 bg-white ${
-        forceLight ? '' : 'dark:border-emerald-900/50 dark:bg-[#081d15]'
-      }`}
-    >
-      {/* Graph Header */}
+    <>
       <div
-        className={`px-5 py-3 border-b border-slate-200 bg-[#fafcf9] flex flex-wrap items-center justify-between gap-3 ${
-          forceLight ? '' : 'dark:border-emerald-900/50 dark:bg-[#0b241b]/70'
+        className={`border-t-2 border-slate-200 bg-white ${
+          forceLight ? "" : "dark:border-emerald-900/50 dark:bg-[#081d15]"
         }`}
       >
-        <div className="flex flex-wrap items-baseline gap-2.5">
-          <h3
-            className={`font-editorial text-base sm:text-lg font-normal text-[#123524] ${
-              forceLight ? '' : 'dark:text-white'
-            }`}
-          >
-            Progress Graph
-          </h3>
-          <span
-            className={`text-[11px] text-slate-500 ${
-              forceLight ? '' : 'dark:text-emerald-300/75'
-            }`}
-          >
-            {`Left number shows number of habits completed each day (0 to ${maxY})`}
-          </span>
-          {/* {interactiveHint && (
+        {/* Graph Header */}
+        <div
+          className={`px-5 py-3 border-b border-slate-200 bg-[#fafcf9] flex flex-wrap items-center justify-between gap-3 ${
+            forceLight ? "" : "dark:border-emerald-900/50 dark:bg-[#0b241b]/70"
+          }`}
+        >
+          <div className="flex flex-wrap items-baseline gap-2.5">
+            <h3
+              className={`font-editorial text-base sm:text-lg font-normal text-[#123524] ${
+                forceLight ? "" : "dark:text-white"
+              }`}
+            >
+              Progress Graph
+            </h3>
+            <span
+              className={`text-[11px] text-slate-500 ${
+                forceLight ? "" : "dark:text-emerald-300/75"
+              }`}
+            >
+              {`Left number shows number of habits completed each day (0 to ${maxY})`}
+            </span>
+            {/* {interactiveHint && (
             <span
               className={`no-print text-[11px] text-slate-400 hidden md:inline ${
                 forceLight ? '' : 'dark:text-emerald-400/60'
@@ -150,45 +162,45 @@ export default function ProgressLineGraph({
               · {interactiveHint}
             </span>
           )} */}
-        </div>
+          </div>
 
-        <div className="no-print flex items-center gap-2">
-          {/* {onClearPoints && plottedPoints.length > 0 && ( */}
-          {onClearPoints && (
+          <div className="no-print flex items-center gap-2">
+            {/* {onClearPoints && plottedPoints.length > 0 && ( */}
+            {onClearPoints && (
+              <button
+                type="button"
+                onClick={onClearPoints}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-800 dark:text-emerald-300/70 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-emerald-900/40 transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <Eraser className="w-3.5 h-3.5" />
+                <span>Clear Graph</span>
+              </button>
+            )}
+
+            {/* Graph remove button */}
+            {/* {onRemoveGraph && ( */}
             <button
               type="button"
-              onClick={onClearPoints}
-              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-slate-800 dark:text-emerald-300/70 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-emerald-900/40 transition-colors cursor-pointer whitespace-nowrap"
-            >
-              <Eraser className="w-3.5 h-3.5" />
-              <span>Clear Graph</span>
-            </button>
-          )}
-
-          {/* Graph remove button */}
-          {/* {onRemoveGraph && ( */}
-            <button
-              type="button"
-              onClick={()=>setIncludeGraph(false)}
+              onClick={() => setIncludeGraph(false)}
               className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium text-slate-500 hover:text-rose-600 dark:text-emerald-300/70 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 transition-colors cursor-pointer whitespace-nowrap"
             >
               <X className="w-3.5 h-3.5" />
               <span>Remove Graph</span>
             </button>
-          {/* )} */}
+            {/* )} */}
+          </div>
         </div>
-      </div>
 
-      {/* Coordinate Graph Body */}
-      <div className="overflow-x-auto custom-scrollbar">
-        <div className="w-full" style={{ minWidth: `${computedMinWidth}px` }}>
-          {/* X-Axis Day Header Row */}
-          <div
+        {/* Coordinate Graph Body */}
+        {/* <div className="overflow-x-auto custom-scrollbar">
+        <div className="w-full" style={{ minWidth: `${computedMinWidth}px` }}> */}
+        {/* X-Axis Day Header Row */}
+        {/* <div
             className={`flex border-b border-slate-200 bg-slate-50/90 text-xs ${
               forceLight ? '' : 'dark:border-emerald-900/50 dark:bg-[#0b241b]/50'
             }`}
-          >
-            <div
+          > */}
+        {/* <div
               className={`${leftColClassName} shrink-0 py-2 px-5 border-r-2 border-slate-300 flex items-center justify-end font-semibold text-slate-700 sticky left-0 z-20 bg-slate-50 ${
                 forceLight
                   ? ''
@@ -202,9 +214,9 @@ export default function ProgressLineGraph({
               >
                 Habits Completed (Per Day)
               </span>
-            </div>
+            </div> */}
 
-            <div className="flex-1 flex">
+        {/* <div className="flex-1 flex">
               {selectedDaysInArray.map((d,idx) => (
                 <div
                   key={idx}
@@ -212,8 +224,8 @@ export default function ProgressLineGraph({
                   className={`flex-1 py-2 px-1 text-center font-mono tabular-nums border-r border-slate-100/80 last:border-r-0 ${
                     forceLight ? '' : 'dark:border-emerald-900/20'
                   }`}
-                >
-                  {/* {d.topLabel && (
+                > */}
+        {/* {d.topLabel && (
                     <span
                       className={`block text-[9px] uppercase text-slate-400 leading-none mb-0.5 ${
                         forceLight ? '' : 'dark:text-emerald-400/70'
@@ -222,7 +234,7 @@ export default function ProgressLineGraph({
                       {d.topLabel}
                     </span>
                   )} */}
-                  <span
+        {/* <span
                     className={`text-xs font-bold text-slate-700 leading-none block ${
                       forceLight ? '' : 'dark:text-white'
                     }`}
@@ -242,24 +254,37 @@ export default function ProgressLineGraph({
                 +{extraDaysCount}
               </div>
             )}
-          </div>
+          </div> */}
 
-          {/* XY Coordinate Canvas Row */}
-          <div className="flex">
-            {/* No of habits on Y axis */}
-            <div
+        {/* XY Coordinate Canvas Row */}
+        {/* <div className="flex"> */}
+        {/* No of habits on Y axis */}
+        {/* <div
               className={`${leftColClassName} shrink-0 border-r-2 border-slate-300 left-0 z-10 bg-white relative select-none ${
                 forceLight ? '' : 'dark:border-emerald-800/80 dark:bg-[#081d15]'
-              }`}
-              // style={{ height: `${totalHeight}px` }}
-            >
-              {/* hello */}
-              {
+              }`} */}
+        {/* // style={{ height: `${totalHeight}px` }} */}
+        {/* > */}
+
+        {/* hello */}
+        {/* {
                 selectedHabitsInArray.map((val)=>(
-                  <p key={val}>{val}</p>
+                  // <p key={val}>{val}</p>
+                  <div key={val} className='bg-red-400 flex'>
+                    <span className='bg-green-300'>
+                        {val}
+                    </span>
+                     <span
+                      className={`ml-2 w-2 h-px bg-slate-400 ${
+                        forceLight ? '' : 'dark:bg-emerald-600'
+                      }`}
+                    />
+                  </div>
                 ))
-              }
-              {/* {yTicks.map((val) => {
+
+
+              } */}
+        {/* {yTicks.map((val) => {
                 const topPx = getYPx(val);
                 return (
                   <div
@@ -285,19 +310,19 @@ export default function ProgressLineGraph({
                   </div>
                 );
               })} */}
-            </div>
+        {/* </div> */}
 
-            {/* Graph Plotting Area */}
-            <div
+        {/* Graph Plotting Area */}
+        {/* <div
               className={`relative flex-1 bg-[linear-gradient(to_bottom,transparent_0%,rgba(248,250,252,0.45)_100%)] ${
                 forceLight
                   ? ''
                   : 'dark:bg-[linear-gradient(to_bottom,transparent_0%,rgba(6,30,21,0.35)_100%)]'
               }`}
               style={{ height: `${totalHeight}px` }}
-            >
-              {/* Horizontal grid lines ( x- axis )  */}
-              {/* {yTicks.map((val) => {
+            > */}
+        {/* Horizontal grid lines ( x- axis )  */}
+        {/* {yTicks.map((val) => {
                 const topPx = getYPx(val);
                 const isBaseline = val === 0;
                 return (
@@ -313,8 +338,8 @@ export default function ProgressLineGraph({
                 );
               })} */}
 
-              {/* Vertical grid lines (y axis ) */}
-              {/* {days.map((d, idx) => {
+        {/* Vertical grid lines (y axis ) */}
+        {/* {days.map((d, idx) => {
                 const leftPct = ((idx + 0.5) / visibleDayCount) * 100;
                 return (
                   <div
@@ -327,8 +352,8 @@ export default function ProgressLineGraph({
                 );
               })} */}
 
-              {/* Dots on grid lines */}
-              {/* {days.map((d, idx) => {
+        {/* Dots on grid lines */}
+        {/* {days.map((d, idx) => {
                 const leftPct = ((idx + 0.5) / visibleDayCount) * 100;
                 return yTicks.map((val) => {
                   const topPx = getYPx(val);
@@ -363,8 +388,8 @@ export default function ProgressLineGraph({
                 });
               })} */}
 
-              {/* SVG Area Fill + Connected Line */}
-              {/* {plottedPoints.length >= 2 && (
+        {/* SVG Area Fill + Connected Line */}
+        {/* {plottedPoints.length >= 2 && (
                 <svg
                   className="pointer-events-none absolute inset-0 w-full h-full z-10"
                   viewBox={`0 0 ${svgWidth} ${totalHeight}`}
@@ -389,8 +414,8 @@ export default function ProgressLineGraph({
                 </svg>
               )} */}
 
-              {/* Crisp Circular Data Points */}
-              {/* {plottedPoints.map((pt) => {
+        {/* Crisp Circular Data Points */}
+        {/* {plottedPoints.map((pt) => {
                 const leftPct = ((pt.dayIdx + 0.5) / visibleDayCount) * 100;
                 const topPx = getYPx(pt.completedCount);
                 return (
@@ -408,7 +433,7 @@ export default function ProgressLineGraph({
                   </div>
                 );
               })} */}
-            </div>
+        {/* </div>
 
             {extraDaysCount && (
               <div
@@ -419,10 +444,46 @@ export default function ProgressLineGraph({
               >
                 ···
               </div>
-            )}
-          </div>
-        </div>
+            )} */}
+        {/* </div> */}
       </div>
-    </div>
+      {/* //   </div> */}
+      {/* // </div> */}
+
+      {/* My own graph */}
+
+      <div className=" w-full rounded-xl border p-4">
+
+        <svg height='300' width={500}>
+          <line 
+           x1="50"
+          y1="250"  
+          x2="450"
+          y2="250"
+          stroke="black"/>
+
+        </svg>
+
+        {/* <svg viewBox="0 0 600 350" className="w-full">
+          <line
+            x1="50"
+            y1="300"
+            x2="550"
+            y2="300"
+            stroke="black"
+            strokeWidth="1"
+          />
+
+          <line
+            x1="50"
+            y1="300"
+            x2="50"
+            y2="30"
+            stroke="black"
+            strokeWidth="1"
+          />
+        </svg> */}
+      </div>
+    </>
   );
 }
