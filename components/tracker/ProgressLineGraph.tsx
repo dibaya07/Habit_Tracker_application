@@ -537,7 +537,7 @@ export default function ProgressLineGraph({
                 fontSize="12"
                 textAnchor="middle"
                 key={idx}
-              >
+              > 
                 {item}
               </text>
             );
