@@ -1,5 +1,10 @@
 import { DayLabelMode, Habit } from "@/lib/types/tracker";
 
+export type Point = {
+  x: number;
+  y: number;
+};
+
 export interface contextType {
   trackerName: string;
   setTrackerName: React.Dispatch<React.SetStateAction<string>>;
@@ -32,4 +37,6 @@ export interface contextType {
   setSelectedDaysInArray : React.Dispatch<React.SetStateAction<number[]>>
   selectedHabitsInArray : number[], 
   setSelectedHabitsInArray : React.Dispatch<React.SetStateAction<number[]>>
+  selectedPoints : Point[],
+ setSelectedPoints : React.Dispatch<React.SetStateAction<Point[]>>
 }

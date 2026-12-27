@@ -1,7 +1,7 @@
 "use client";
 import { DayLabelMode, Habit } from "@/lib/types/tracker";
 import { createContext, ReactNode, useContext, useState } from "react";
-import { contextType } from "../components/( types )/create_tracker_types";
+import { contextType, Point } from "../components/( types )/create_tracker_types";
 import { getLocalTodayYmd } from "@/lib/utils/date";
 
 
@@ -53,6 +53,9 @@ export const SheetContextProvider = ({
   >(null);
 
    const [checkedCells, setCheckedCells] = useState<Record<string, boolean>>({});
+
+
+     const [selectedPoints, setSelectedPoints] = useState<Point[]>([]);
   
   return (
     <SheetContext.Provider
@@ -77,7 +80,7 @@ export const SheetContextProvider = ({
         isSubmitting,
         setIsSubmitting,
         confirmDeleteHabitId,
-        setConfirmDeleteHabitId,selectedHabits, setSelectedHabits, checkedCells, setCheckedCells, newHabitName, setNewHabitName, selectedDaysInArray, setSelectedDaysInArray,selectedHabitsInArray, setSelectedHabitsInArray
+        setConfirmDeleteHabitId,selectedHabits, setSelectedHabits, checkedCells, setCheckedCells, newHabitName, setNewHabitName, selectedDaysInArray, setSelectedDaysInArray,selectedHabitsInArray, setSelectedHabitsInArray, selectedPoints, setSelectedPoints
       }}
     >
       {children}

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Eraser, X } from "lucide-react";
 import { DayLabelMode } from "@/lib/types/tracker";
 import { useSheetContext } from "@/app/create_tracker/context/context";
@@ -59,6 +59,8 @@ export default function ProgressLineGraph({
     selectedDaysInArray,
     selectedHabitsInArray,
     setSelectedHabitsInArray,
+    selectedPoints,
+    setSelectedPoints,
   } = useSheetContext();
 
   const days = Array.from({ length: visibleDayCount }, (_, i) => i + 1);
@@ -125,11 +127,17 @@ export default function ProgressLineGraph({
   //   console.log(" extradays",extraDaysCount)
   // }, [isCustomDuration,customDaysInput,selectedDuration])
 
+  // const [selectedPoints, setSelectedPoints] = useState([]);
+
   const xLables = [1, 2, 3, 4];
   const yLables = [10, 20, 30, 40];
 
-  const xGridLines = [100,150, 200, 250];
+  const xGridLines = [100, 150, 200, 250];
   const yGridLines = [50, 100, 150, 200];
+
+  // useEffect(() => {
+  //   console.log(selectedPoints);
+  // }, [selectedPoints]);
 
   return (
     <>
@@ -460,36 +468,106 @@ export default function ProgressLineGraph({
 
       <div className=" w-full rounded-xl border p-4">
         <svg height="300" width={500}>
-          <line x1="50" y1="250" x2="500" y2="250" stroke="black" />
+          {/* x-axis */}
+          <line x1="50" y1="250" x2="500" y2="250" stroke="black" /> 
 
+          {/* y-axis */}
           <line x1="50" y1="0" x2="50" y2="250" stroke="black" />
 
-
-
-          {xGridLines.map((item,idx) => (
-            <line
-              key={idx}
-              x1={item}
-              y1="0"
-              x2={item}
-              y2="250"
-              stroke="#ddd"
-            />
+{/* grid lines section start */}
+          {xGridLines.map((item, idx) => (
+            <line key={idx} x1={item} y1="0" x2={item} y2="250" stroke="#ddd" />
           ))}
 
           {yGridLines.map((item, idx) => {
             return (
               <line
-                key={idx}
-                x1="50"
-                y1={item}
-                x2="500"
-                y2={item}
-                stroke="#ddd"
+              key={idx}
+              x1="50"
+              y1={item}
+              x2="500"
+              y2={item}
+              stroke="#ddd"
               />
             );
           })}
+          {/* grid lines section end */}
 
+
+{/* selected points connector line start*/}
+          {selectedPoints.map((point, index) => {
+            const nextPoint = selectedPoints[index + 1];
+            
+            // console.log('nextPoint', nextPoint)
+            
+            if (!nextPoint) return null;
+            
+            return (
+              <line
+              key={`${index}-${point.x}-${point.y}`}
+              x1={point.x}
+              y1={point.y}
+              x2={nextPoint.x}
+              y2={nextPoint.y}
+              stroke="#2563eb"
+              strokeWidth="2"
+              />
+            );
+          })}
+          {/* selected points connector line end */}
+
+          {/* selected points highlighter circles start */}
+          {xGridLines.map((x) =>
+            yGridLines.map((y) => (
+              <circle
+                key={`${x}-${y}`}
+                cx={x}
+                cy={y}
+                r="3"
+                fill={
+                  selectedPoints.some((point) => point.x === x && point.y === y)
+                    ? "#2563eb"
+                    : "#333"
+                }
+                onClick={() => {
+                  setSelectedPoints((prev) => {
+                    const filteredPoints = prev.filter(
+                      (point) => point.x !== x && point.x < x ,
+                    );
+                    const exist = prev.some(
+                      (point) => point.x == x && point.y == y
+                    )
+                    if(exist){
+                      return [...filteredPoints]
+                    }else{
+                      return [...filteredPoints, { x, y }];
+                    }
+                  });
+                }}
+                className="cursor-pointer"
+              />
+            )),
+          )}
+          {/* selected points highlighter circles end */}
+
+          {/* onClick={() => {
+                  setSelectedPoints((prev) => {
+                    const existingPoints = prev.filter((point) => point.y < y);
+
+                    const missingPoints = yGridLines
+                      .filter(
+                        (rowY) =>
+                          rowY > (existingPoints.at(-1)?.y ?? -Infinity) &&
+                          rowY < y,
+                      )
+                      .map((rowY) => ({
+                        x: 0,
+                        y: rowY,
+                      }));
+
+                    return [...existingPoints, ...missingPoints, { x, y }];
+                  });
+                }} */}
 
           {/* Horizontal grid line */}
 
@@ -537,7 +615,7 @@ export default function ProgressLineGraph({
                 fontSize="12"
                 textAnchor="middle"
                 key={idx}
-              > 
+              >
                 {item}
               </text>
             );
