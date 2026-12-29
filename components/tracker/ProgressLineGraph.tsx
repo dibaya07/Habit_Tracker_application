@@ -129,11 +129,11 @@ export default function ProgressLineGraph({
 
   // const [selectedPoints, setSelectedPoints] = useState([]);
 
-  const xLables = [1, 2, 3, 4];
-  const yLables = [10, 20, 30, 40];
+  const xLables = [1, 2, 3, 4,5,6,7,8,9,10];
+  const yLables = [0, 1, 2, 3, 4,5];
 
-  const xGridLines = [100, 150, 200, 250];
-  const yGridLines = [50, 100, 150, 200];
+  const yGridLines = [ 350,450,550,650];
+  const xGridLines = [ 50, 100, 150, 200];
 
   // useEffect(() => {
   //   console.log(selectedPoints);
@@ -466,26 +466,40 @@ export default function ProgressLineGraph({
 
       {/* My own graph */}
 
-      <div className=" w-full rounded-xl border p-4">
-        <svg height="300" width={500}>
+      {/* <div className=" w-full rounded-xl border "> */}
+        <svg height={300} width={1100}  className=" w-full">
+
+          {/* tag line */}
+          <text 
+          x='100'
+          y='20'
+          className="font-medium text-xs"
+          >
+            Habits completed (per Day)
+          </text>
+
           {/* x-axis */}
-          <line x1="50" y1="250" x2="500" y2="250" stroke="black" /> 
+          {/* <line x1="0" y1="0" x2="1100" y2="0" stroke="black" />  */}
+          <line x1="0" y1="30" x2="1100" y2="30" stroke="black" /> 
 
           {/* y-axis */}
-          <line x1="50" y1="0" x2="50" y2="250" stroke="black" />
+          <line x1="300" y1="00" x2="300" y2="300" stroke="black" />
+          {/* <line x1="50" y1="50" x2="50" y2="250" stroke="black" /> */}
 
+          {/* bottom x axis */}
+          <line x1="300" y1="290" x2="1100" y2="290" stroke="black" /> 
 {/* grid lines section start */}
-          {xGridLines.map((item, idx) => (
-            <line key={idx} x1={item} y1="0" x2={item} y2="250" stroke="#ddd" />
+          {yGridLines.map((item, idx) => (
+            <line key={idx} x1={item} y1="50" x2={item} y2="290" stroke="#ddd" />
           ))}
 
-          {yGridLines.map((item, idx) => {
+          {xGridLines.map((item, idx) => {
             return (
               <line
               key={idx}
-              x1="50"
+              x1="300"
               y1={item}
-              x2="500"
+              x2="1100"
               y2={item}
               stroke="#ddd"
               />
@@ -517,8 +531,8 @@ export default function ProgressLineGraph({
           {/* selected points connector line end */}
 
           {/* selected points highlighter circles start */}
-          {xGridLines.map((x) =>
-            yGridLines.map((y) => (
+          {yGridLines.map((x) =>
+            xGridLines.map((y) => (
               <circle
                 key={`${x}-${y}`}
                 cx={x}
@@ -569,36 +583,12 @@ export default function ProgressLineGraph({
                   });
                 }} */}
 
-          {/* Horizontal grid line */}
-
-          {/* <line x1="50" y1="50" x2="500" y2="50" stroke="#ddd" />
-          <line x1="50" y1="100" x2="500" y2="100" stroke="#ddd" />
-          <line x1="50" y1="150" x2="500" y2="150" stroke="#ddd" />
-          <line x1="50" y1="200" x2="500" y2="200" stroke="#ddd" /> */}
-
-          {/* <line x1="50" y1="250" x2="500" y2="250" stroke="#ddd" /> */}
-
-          {/* Vertical grid line */}
-          {/* <line x1="50" y1="0" x2="50" y2="300" stroke="#ddd" /> */}
-
-          {/* <line x1="100" y1="0" x2="100" y2="250" stroke="#ddd" />
-          <line x1="150" y1="0" x2="150" y2="250" stroke="#ddd" />
-          <line x1="200" y1="0" x2="200" y2="250" stroke="#ddd" />
-          <line x1="250" y1="0" x2="250" y2="250" stroke="#ddd" /> */}
-
-          {/* X-axis labels */}
-          {/* <text x="50" y="290" fontSize="12" textAnchor="middle">0</text> */}
-
-          {/* <text x="100" y="265" fontSize="12" textAnchor="middle">1</text>
-          <text x="150" y="265" fontSize="12" textAnchor="middle">2</text>
-          <text x="200" y="265" fontSize="12" textAnchor="middle">3</text>
-          <text x="250" y="265" fontSize="12" textAnchor="middle">4</text> */}
-
+        
           {xLables.map((item, idx) => {
             return (
               <text
-                x={(item + 1) * 50}
-                y="265"
+                x={250 + (item * 100) }
+                y="20"
                 fontSize="12"
                 textAnchor="middle"
                 key={idx}
@@ -610,13 +600,13 @@ export default function ProgressLineGraph({
           {yLables.map((item, idx) => {
             return (
               <text
-                x="40"
-                y={200 - idx * 50}
+                x="285"
+                y={293 - idx * 50}
                 fontSize="12"
                 textAnchor="middle"
                 key={idx}
               >
-                {item}
+                {item} -
               </text>
             );
           })}
@@ -654,7 +644,34 @@ export default function ProgressLineGraph({
             strokeWidth="1"
           />
         </svg> */}
-      </div>
+      {/* </div> */}
     </>
   );
 }
+
+
+
+  {/* Horizontal grid line */}
+
+          {/* <line x1="50" y1="50" x2="500" y2="50" stroke="#ddd" />
+          <line x1="50" y1="100" x2="500" y2="100" stroke="#ddd" />
+          <line x1="50" y1="150" x2="500" y2="150" stroke="#ddd" />
+          <line x1="50" y1="200" x2="500" y2="200" stroke="#ddd" /> */}
+
+          {/* <line x1="50" y1="250" x2="500" y2="250" stroke="#ddd" /> */}
+
+          {/* Vertical grid line */}
+          {/* <line x1="50" y1="0" x2="50" y2="300" stroke="#ddd" /> */}
+
+          {/* <line x1="100" y1="0" x2="100" y2="250" stroke="#ddd" />
+          <line x1="150" y1="0" x2="150" y2="250" stroke="#ddd" />
+          <line x1="200" y1="0" x2="200" y2="250" stroke="#ddd" />
+          <line x1="250" y1="0" x2="250" y2="250" stroke="#ddd" /> */}
+
+          {/* X-axis labels */}
+          {/* <text x="50" y="290" fontSize="12" textAnchor="middle">0</text> */}
+
+          {/* <text x="100" y="265" fontSize="12" textAnchor="middle">1</text>
+          <text x="150" y="265" fontSize="12" textAnchor="middle">2</text>
+          <text x="200" y="265" fontSize="12" textAnchor="middle">3</text>
+          <text x="250" y="265" fontSize="12" textAnchor="middle">4</text> */}
