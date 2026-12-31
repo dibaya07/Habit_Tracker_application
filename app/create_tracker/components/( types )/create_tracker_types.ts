@@ -1,6 +1,7 @@
 import { DayLabelMode, Habit } from "@/lib/types/tracker";
 
 export type Point = {
+  day : number,
   x: number;
   y: number;
 };

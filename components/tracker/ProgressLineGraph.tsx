@@ -129,15 +129,16 @@ export default function ProgressLineGraph({
 
   // const [selectedPoints, setSelectedPoints] = useState([]);
 
-  const xLables = [1, 2, 3, 4,5,6,7,8,9,10];
-  const yLables = [0, 1, 2, 3, 4,5];
+  // const xLables = [1, 2, 3, 4,5,6,7,8,9,10];
+  // const yLables = [0, 1, 2, 3, 4,5];
 
-  const yGridLines = [ 350,450,550,650];
-  const xGridLines = [ 50, 100, 150, 200];
+  const yGridLines = [350, 450, 550, 650];
+  const xGridLines = [50, 100, 150, 200];
 
   // useEffect(() => {
-  //   console.log(selectedPoints);
-  // }, [selectedPoints]);
+  //   console.log('days',selectedDaysInArray);
+  //   console.log('Habits',selectedHabitsInArray.reverse());
+  // }, []);
 
   return (
     <>
@@ -467,57 +468,74 @@ export default function ProgressLineGraph({
       {/* My own graph */}
 
       {/* <div className=" w-full rounded-xl border "> */}
-        <svg height={300} width={1100}  className=" w-full">
+      <svg
+        height={selectedHabitsInArray.length * 50}
+        width={1100}
+        className=" w-full"
+      >
+        {/* tag line */}
+        <text x="100" y="20" className="font-medium text-xs">
+          Habits completed (per Day)
+        </text>
 
-          {/* tag line */}
-          <text 
-          x='100'
-          y='20'
-          className="font-medium text-xs"
-          >
-            Habits completed (per Day)
-          </text>
+        {/* x-axis */}
+        {/* <line x1="0" y1="0" x2="1100" y2="0" stroke="black" />  */}
+        <line x1="0" y1="30" x2="1100" y2="30" stroke="black" />
 
-          {/* x-axis */}
-          {/* <line x1="0" y1="0" x2="1100" y2="0" stroke="black" />  */}
-          <line x1="0" y1="30" x2="1100" y2="30" stroke="black" /> 
+        {/* y-axis */}
+        <line x1="300" y1="00" x2="300" y2="300" stroke="black" />
+        {/* <line x1="50" y1="50" x2="50" y2="250" stroke="black" /> */}
 
-          {/* y-axis */}
-          <line x1="300" y1="00" x2="300" y2="300" stroke="black" />
-          {/* <line x1="50" y1="50" x2="50" y2="250" stroke="black" /> */}
+        {/* grid lines section start */}
 
-          {/* bottom x axis */}
-          <line x1="300" y1="290" x2="1100" y2="290" stroke="black" /> 
-{/* grid lines section start */}
-          {yGridLines.map((item, idx) => (
-            <line key={idx} x1={item} y1="50" x2={item} y2="290" stroke="#ddd" />
-          ))}
+        {/* y grid lines */}
+        {selectedDaysInArray.map((item, idx) => (
+          <line
+            key={idx}
+            x1={250 + item * 80}
+            y1={45}
+            x2={250 + item * 80}
+            y2={selectedHabitsInArray.length * 45}
+            stroke="#ddd"
+          />
+        ))}
 
-          {xGridLines.map((item, idx) => {
-            return (
-              <line
+        {/* x grid lines */}
+        {selectedHabitsInArray.map((item, idx) => {
+          return (
+            <line
               key={idx}
               x1="300"
-              y1={item}
+              y1={45 + idx * 45}
               x2="1100"
-              y2={item}
+              y2={45 + idx * 45}
               stroke="#ddd"
-              />
-            );
-          })}
-          {/* grid lines section end */}
+            />
+          );
+        })}
+        {/* grid lines section end */}
 
+        {/* bottom x axis */}
+        <line
+          x1="300"
+          y1={selectedHabitsInArray.length * 45}
+          x2="1100"
+          y2={selectedHabitsInArray.length * 45}
+          stroke="black"
+        />
 
-{/* selected points connector line start*/}
-          {selectedPoints.map((point, index) => {
-            const nextPoint = selectedPoints[index + 1];
-            
-            // console.log('nextPoint', nextPoint)
-            
-            if (!nextPoint) return null;
-            
-            return (
-              <line
+        {/* selected points connector line start*/}
+        {[...selectedPoints].sort((a,b)=>a.day - b.day).map((point, index,arr) => {
+          const nextPoint = arr[index + 1];
+          // console.log('next Point', nextPoint)
+          // console.log(' Point', point)
+
+          // console.log('nextPoint', nextPoint)
+
+          if (!nextPoint) return null;
+
+          return (
+            <line
               key={`${index}-${point.x}-${point.y}`}
               x1={point.x}
               y1={point.y}
@@ -525,46 +543,57 @@ export default function ProgressLineGraph({
               y2={nextPoint.y}
               stroke="#2563eb"
               strokeWidth="2"
-              />
-            );
-          })}
-          {/* selected points connector line end */}
+            />
+          );
+        })}
+        {/* selected points connector line end */}
 
-          {/* selected points highlighter circles start */}
-          {yGridLines.map((x) =>
-            xGridLines.map((y) => (
-              <circle
-                key={`${x}-${y}`}
-                cx={x}
-                cy={y}
-                r="3"
-                fill={
-                  selectedPoints.some((point) => point.x === x && point.y === y)
-                    ? "#2563eb"
-                    : "#333"
-                }
-                onClick={() => {
-                  setSelectedPoints((prev) => {
-                    const filteredPoints = prev.filter(
-                      (point) => point.x !== x && point.x < x ,
-                    );
-                    const exist = prev.some(
-                      (point) => point.x == x && point.y == y
-                    )
-                    if(exist){
-                      return [...filteredPoints]
-                    }else{
-                      return [...filteredPoints, { x, y }];
+        {/* selected points highlighter circles start */}
+        {selectedDaysInArray.map((x) =>
+          selectedHabitsInArray.map((y) => (
+            <circle
+              key={`${x * 45}-${y * 45}`}
+              cx={250 + x * 80}
+              cy={45 + y * 45}
+              r="3"
+              fill={
+                selectedPoints.some(
+                  (point) =>
+                    point.x === 250 + x * 80 && point.y === 45 + y * 45,
+                )
+                  ? "#2563eb"
+                  : "#333"
+              }
+              onClick={() => {
+                setSelectedPoints((prev) => {
+                  const filteredPoints = prev.filter(
+                    (point) => point.day !== x,
+                  );
+                  
+                  
+                  if ( selectedPoints.length < x - 1){
+                    const days = Array.from({length:x-1},(_,i)=>i+1)
+
+
+                    let unAvailableDays = days.filter((day)=>(
+                      !filteredPoints.some((point)=>point.day === day)
+                    ))
+
+                    unAvailableDays.map((perDay)=>{
+                      filteredPoints.push({day : perDay, x :250 + perDay * 80, y: 45 + (selectedHabitsInArray.length -1) * 45})
+                    })
                     }
-                  });
-                }}
-                className="cursor-pointer"
-              />
-            )),
-          )}
-          {/* selected points highlighter circles end */}
+                    return [...filteredPoints, { day: x, x: 250 + x * 80, y: 45 + y * 45 }]
 
-          {/* onClick={() => {
+                });
+              }}
+              className="cursor-pointer"
+            />
+          )),
+        )}
+        {/* selected points highlighter circles end */}
+
+        {/* onClick={() => {
                   setSelectedPoints((prev) => {
                     const existingPoints = prev.filter((point) => point.y < y);
 
@@ -583,38 +612,41 @@ export default function ProgressLineGraph({
                   });
                 }} */}
 
-        
-          {xLables.map((item, idx) => {
-            return (
-              <text
-                x={250 + (item * 100) }
-                y="20"
-                fontSize="12"
-                textAnchor="middle"
-                key={idx}
-              >
-                {item}
-              </text>
-            );
-          })}
-          {yLables.map((item, idx) => {
-            return (
-              <text
-                x="285"
-                y={293 - idx * 50}
-                fontSize="12"
-                textAnchor="middle"
-                key={idx}
-              >
-                {item} -
-              </text>
-            );
-          })}
+        {/* x axis values */}
+        {selectedDaysInArray.map((item, idx) => {
+          return (
+            <text
+              x={250 + item * 80}
+              y="20"
+              fontSize="12"
+              textAnchor="middle"
+              key={idx}
+            >
+              {item}
+            </text>
+          );
+        })}
 
-          {/* Y-axis labels */}
-          {/* <text x="30" y="250" fontSize="12" textAnchor="middle">0</text> */}
+        {/* Y axis values */}
+        {selectedHabitsInArray.map((item, idx) => {
+          // console.log(item)
+          return (
+            <text
+              x="285"
+              y={50 + idx * 45}
+              fontSize="12"
+              textAnchor="middle"
+              key={idx}
+            >
+              {item} -
+            </text>
+          );
+        })}
 
-          {/* <text x="40" y="200" fontSize="12" textAnchor="middle">
+        {/* Y-axis labels */}
+        {/* <text x="30" y="250" fontSize="12" textAnchor="middle">0</text> */}
+
+        {/* <text x="40" y="200" fontSize="12" textAnchor="middle">
             10
           </text>
           <text x="40" y="150" fontSize="12" textAnchor="middle">
@@ -623,9 +655,9 @@ export default function ProgressLineGraph({
           <text x="40" y="100" fontSize="12" textAnchor="middle">
             30
           </text> */}
-        </svg>
+      </svg>
 
-        {/* <svg viewBox="0 0 600 350" className="w-full">
+      {/* <svg viewBox="0 0 600 350" className="w-full">
           <line
             x1="50"
             y1="300"
@@ -649,29 +681,45 @@ export default function ProgressLineGraph({
   );
 }
 
+{
+  /* Horizontal grid line */
+}
 
-
-  {/* Horizontal grid line */}
-
-          {/* <line x1="50" y1="50" x2="500" y2="50" stroke="#ddd" />
+{
+  /* <line x1="50" y1="50" x2="500" y2="50" stroke="#ddd" />
           <line x1="50" y1="100" x2="500" y2="100" stroke="#ddd" />
           <line x1="50" y1="150" x2="500" y2="150" stroke="#ddd" />
-          <line x1="50" y1="200" x2="500" y2="200" stroke="#ddd" /> */}
+          <line x1="50" y1="200" x2="500" y2="200" stroke="#ddd" /> */
+}
 
-          {/* <line x1="50" y1="250" x2="500" y2="250" stroke="#ddd" /> */}
+{
+  /* <line x1="50" y1="250" x2="500" y2="250" stroke="#ddd" /> */
+}
 
-          {/* Vertical grid line */}
-          {/* <line x1="50" y1="0" x2="50" y2="300" stroke="#ddd" /> */}
+{
+  /* Vertical grid line */
+}
+{
+  /* <line x1="50" y1="0" x2="50" y2="300" stroke="#ddd" /> */
+}
 
-          {/* <line x1="100" y1="0" x2="100" y2="250" stroke="#ddd" />
+{
+  /* <line x1="100" y1="0" x2="100" y2="250" stroke="#ddd" />
           <line x1="150" y1="0" x2="150" y2="250" stroke="#ddd" />
           <line x1="200" y1="0" x2="200" y2="250" stroke="#ddd" />
-          <line x1="250" y1="0" x2="250" y2="250" stroke="#ddd" /> */}
+          <line x1="250" y1="0" x2="250" y2="250" stroke="#ddd" /> */
+}
 
-          {/* X-axis labels */}
-          {/* <text x="50" y="290" fontSize="12" textAnchor="middle">0</text> */}
+{
+  /* X-axis labels */
+}
+{
+  /* <text x="50" y="290" fontSize="12" textAnchor="middle">0</text> */
+}
 
-          {/* <text x="100" y="265" fontSize="12" textAnchor="middle">1</text>
+{
+  /* <text x="100" y="265" fontSize="12" textAnchor="middle">1</text>
           <text x="150" y="265" fontSize="12" textAnchor="middle">2</text>
           <text x="200" y="265" fontSize="12" textAnchor="middle">3</text>
-          <text x="250" y="265" fontSize="12" textAnchor="middle">4</text> */}
+          <text x="250" y="265" fontSize="12" textAnchor="middle">4</text> */
+}
